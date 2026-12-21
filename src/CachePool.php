@@ -77,7 +77,7 @@ class CachePool implements CacheItemPoolInterface
 	public function clear(): bool
 	{
 		try {
-			$this->internal->clean([Cache::All]);
+			$this->internal->clean([Cache::All => true]);
 		} catch (Throwable $e) {
 			throw new CacheException($e->getMessage(), $e->getCode(), $e);
 		}
